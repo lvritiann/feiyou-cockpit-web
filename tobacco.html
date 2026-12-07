@@ -386,7 +386,7 @@ function renderList(){
     <div class="row" data-i="${D.items.indexOf(x)}">
       <div class="row-main">
         <div class="row-name">${x.n}${x.o6>0?'<span class="badge r">超半年</span>':''}</div>
-        <div class="row-meta">${x.s} · ${x.d} · ${x.lm==='全年无销售'?'全年无销售':'末销 '+x.lm.replace('月',' 月')}</div>
+        <div class="row-meta">${x.s}${x.d&&x.d!==x.s?' · '+x.d:''} · ${x.lm==='全年无销售'?'全年无销售':'末销 '+x.lm}</div>
       </div>
       <div class="row-val">
         <b class="num">${fmt(x.q/10)}<span style="font-size:12px;font-weight:500;color:var(--label2)">条</span></b>
@@ -400,7 +400,7 @@ function renderList(){
 
 function openSheet(x){
   document.getElementById('shName').textContent = x.n;
-  document.getElementById('shSub').textContent = `${x.s} · ${x.d} · 条码 ${x.c||'—'}`;
+  document.getElementById('shSub').textContent = `${x.s}${x.d&&x.d!==x.s?' · '+x.d:''} · 条码 ${x.c||'—'}`;
   const kv = [
     ['当前库存', fmt(x.q/10)+' 条', fmt(x.q)+' 盒'],
     ['超半年库存', x.o6>0?fmt(x.o6/10)+' 条':'—', x.o6>0?fmt(x.am/10000,1)+' 万元':'—'],
