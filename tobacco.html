@@ -113,6 +113,7 @@ h2{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600
 .st-name .zero{font-size:10px;font-weight:400;color:var(--ink3);margin-left:5px;font-family:var(--mono)}
 .st-val{font-size:12px;color:var(--ink2);white-space:nowrap;font-family:var(--mono)}
 .st-val b{font-size:14px;color:var(--ink);font-weight:600}
+.subrank{display:inline-block;font-size:10.5px;color:var(--cyan);border:1px solid rgba(46,211,232,.24);border-radius:2px;padding:0 4px;margin-left:6px}
 .rk{display:inline-block;width:2.2em;font-family:var(--mono);font-size:11px;color:var(--ink3);font-weight:600;letter-spacing:.04em}
 .bar{display:flex;height:5px;border-radius:0;overflow:hidden;background:#0F1218;gap:1px}
 .bar i{display:block;height:100%;width:0;transition:width .95s cubic-bezier(.22,1,.36,1)}
@@ -209,7 +210,7 @@ footer b{color:var(--ink2);font-weight:600}
   </header>
 
   <div class="card c-rev rise">
-    <div class="ct"><h2>库存倒数榜 · 前五标注 · 库存越高名次越靠后</h2><span class="snote">前五标注倒数第一 = 库存最高 · 点卡片下钻</span></div>
+    <div class="ct"><h2>超长库龄占比倒数榜 · 主指标</h2><span class="snote">倒数第一 = 占比最高 · 点卡片下钻</span></div>
     <div class="revlist" id="revlist"></div>
   </div>
 
@@ -217,7 +218,7 @@ footer b{color:var(--ink2);font-weight:600}
     <div class="card kpi"><span class="glow" style="background:var(--cyan)"></span><small>总库存</small><em class="num" id="kStock">—</em><span class="unit">条</span><div class="sub" id="kStockSub">—</div></div>
     <div class="card kpi"><span class="glow" style="background:var(--red)"></span><small>超半年库存</small><em class="num" id="kOver" style="color:var(--red)">—</em><span class="unit">条</span><div class="sub" id="kOverSub">按盒数 FIFO 反推</div></div>
     <div class="card kpi"><span class="glow" style="background:var(--orange)"></span><small>超半年金额</small><em class="num" id="kAmt" style="color:var(--orange)">—</em><span class="unit">万元</span><div class="sub" id="kAmtSub">—</div></div>
-    <div class="card kpi"><span class="glow" style="background:var(--yellow)"></span><small>金额占比</small><em class="num" id="kPct" style="color:var(--yellow)">—</em><span class="unit">%</span><div class="sub" id="kPctSub">超半年 ÷ 总库存金额</div></div>
+    <div class="card kpi"><span class="glow" style="background:var(--yellow)"></span><small>超长库龄占比</small><em class="num" id="kPct" style="color:var(--yellow)">—</em><span class="unit">%</span><div class="sub" id="kPctSub">超半年 ÷ 总库存（盒数）</div></div>
   </div>
 
   <div class="dash">
@@ -236,7 +237,7 @@ footer b{color:var(--ink2);font-weight:600}
     </div>
 
     <div class="card c-rank rise">
-      <div class="ct"><h2>各站倒数排名 · 按总库存</h2><span class="snote">前五标注倒数 · 库存越高名次越靠后 · 点站名下钻</span></div>
+      <div class="ct"><h2>各站双榜排名 · 占比为主 / 库存为辅</h2><span class="snote">按占比排序，前五标注倒数 · 库存名次作辅助</span></div>
       <div class="stations" id="stations"></div>
     </div>
 
@@ -307,15 +308,17 @@ function byScope(){
 }
 
 function reverse(){
-  const list=D.stations.filter(s=>s.stock>0).slice().sort((a,b)=>b.stock-a.stock);
-  const mx=Math.max(...list.map(s=>s.stock),1);
+  const all=D.stations.filter(s=>s.stock>0);
+  const stockRank={};
+  all.slice().sort((a,b)=>b.stock-a.stock).forEach((s,i)=>stockRank[s.name]=i+1);
+  const list=all.slice().sort((a,b)=>b.pct-a.pct);
   document.getElementById('revlist').innerHTML=list.map((s,i)=>`
     <div class="rev${i===0?' first':''}" data-s="${s.name}">
       <div class="rno">${i<5?`倒数第<b>${CN[i]}</b>`:'<span class="rmuted">其他站</span>'}</div>
       <div class="rname">${s.name}</div>
-      <div class="rqty num">${fmt(s.stock/10)}<small>条</small></div>
-      <div class="rsub">超半年 ${fmt(s.over6/10)} 条 · ${fmt(s.amt_stock/10000,1)} 万</div>
-      <div class="rbar" style="width:${s.stock/mx*100}%"></div>
+      <div class="rqty num">${s.pct}<small>%</small></div>
+      <div class="rsub">库存 ${fmt(s.stock/10)} 条 · <span class="subrank">库存第${stockRank[s.name]}</span></div>
+      <div class="rbar" style="width:${s.pct}%"></div>
     </div>`).join('');
   document.querySelectorAll('.rev').forEach(el=>el.addEventListener('click',()=>{
     scope=el.dataset.s;
@@ -332,7 +335,7 @@ function kpis(){
   document.getElementById('kOver').textContent=fmt(k.over6/10);
   document.getElementById('kAmt').textContent=fmt(k.amt6/10000,1);
   document.getElementById('kAmtSub').textContent=scope==='ALL'?'全公司超期压货金额':'本站超期压货金额';
-  document.getElementById('kPct').textContent=scope==='ALL'?K.amtpct:k.pct;
+  document.getElementById('kPct').textContent=scope==='ALL'?K.pct:k.pct;
 }
 
 function renderPicker(){
@@ -369,16 +372,18 @@ function ring(){
 
 function stations(){
   const box=document.getElementById('stations');
-  const list=D.stations.filter(s=>s.stock>0).slice().sort((a,b)=>b.stock-a.stock);
-  const mx=Math.max(...list.map(s=>s.over6||0),1);
+  const all=D.stations.filter(s=>s.stock>0);
+  const stockRank={};
+  all.slice().sort((a,b)=>b.stock-a.stock).forEach((s,i)=>stockRank[s.name]=i+1);
+  const list=all.slice().sort((a,b)=>b.pct-a.pct);
   box.innerHTML=list.map((s,i)=>{
     const on=scope===s.name;
     return `<div class="station${on?' on':''}" data-s="${s.name}">
       <div class="st-top">
         <div class="st-name"><span class="rk num">${String(i+1).padStart(2,'0')}</span>${s.name}${i<5?`<span class="rankbadge${i===0?' first':''}">倒数第${CN[i]}</span>`:''}${s.miss>0?'<span class="zero">缺'+s.miss+'月</span>':''}</div>
-        <div class="st-val"><b class="num">${fmt(s.stock/10)}</b> 条库存 · ${fmt(s.amt_stock/10000,1)} 万</div>
+        <div class="st-val"><b class="num">${s.pct}%</b> 占比 · 库存 ${fmt(s.stock/10)} 条<span class="subrank">库存第${stockRank[s.name]}</span></div>
       </div>
-      <div class="bar"><i class="a1" style="width:${(s.a1||0)/mx*100}%"></i><i class="a2" style="width:${(s.a2||0)/mx*100}%"></i><i class="a3" style="width:${(s.a3||0)/mx*100}%"></i></div>
+      <div class="bar"><i class="a1" style="width:${(s.a1||0)/s.stock*100}%"></i><i class="a2" style="width:${(s.a2||0)/s.stock*100}%"></i><i class="a3" style="width:${(s.a3||0)/s.stock*100}%"></i></div>
     </div>`;
   }).join('');
   box.querySelectorAll('.station').forEach(el=>el.addEventListener('click',()=>{
