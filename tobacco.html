@@ -64,6 +64,8 @@ h1{font-size:clamp(28px,3vw,42px);line-height:1.02;letter-spacing:-.035em;font-w
   background:rgba(255,255,255,.015);cursor:pointer;transition:all .18s cubic-bezier(.22,1,.36,1)}
 .rev:hover{border-color:rgba(46,211,232,.5);background:rgba(46,211,232,.045)}
 .rev.first{border-color:rgba(163,22,22,.7);background:rgba(163,22,22,.07);box-shadow:0 0 20px -8px rgba(163,22,22,.9)}
+.rev.low{opacity:.68;border-style:dashed}
+.rev.low.first{border-color:rgba(163,22,22,.7);opacity:1}
 .rev .rno{font-family:var(--mono);font-size:11.5px;color:var(--ink3);letter-spacing:.06em}
 .rev .rno b{color:var(--red);font-size:14px;letter-spacing:-.02em}
 .rev .rmuted{color:var(--ink3)}
@@ -108,6 +110,9 @@ h2{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600
 .station{padding:8px 0 9px;border-bottom:1px solid var(--line2);cursor:pointer;transition:background .16s,box-shadow .16s}
 .station:hover{background:rgba(255,255,255,.018)}
 .station.on{background:rgba(46,211,232,.05);box-shadow:inset 2px 0 0 var(--cyan);padding-left:9px}
+.station.low{opacity:.62}
+.station.low.on{opacity:1}
+.lowtag{display:inline-block;font-size:9.5px;color:var(--ink3);border:1px solid var(--line);border-radius:2px;padding:0 4px;margin-left:5px;font-family:var(--mono)}
 .st-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
 .st-name{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .st-name .zero{font-size:10px;font-weight:400;color:var(--ink3);margin-left:5px;font-family:var(--mono)}
@@ -210,7 +215,7 @@ footer b{color:var(--ink2);font-weight:600}
   </header>
 
   <div class="card c-rev rise">
-    <div class="ct"><h2>超长库龄占比倒数榜 · 主指标</h2><span class="snote">倒数第一 = 占比最高 · 点卡片下钻</span></div>
+    <div class="ct"><h2>超长库龄占比倒数榜 · 主指标</h2><span class="snote">总库存≥20万优先 · 低于20万置后 · 组内按占比</span></div>
     <div class="revlist" id="revlist"></div>
   </div>
 
@@ -237,7 +242,7 @@ footer b{color:var(--ink2);font-weight:600}
     </div>
 
     <div class="card c-rank rise">
-      <div class="ct"><h2>各站双榜排名 · 占比为主 / 库存为辅</h2><span class="snote">按占比排序，前五标注倒数 · 库存名次作辅助</span></div>
+      <div class="ct"><h2>各站双榜排名 · 占比为主 / 库存为辅</h2><span class="snote">前五标注倒数 · 总库存&lt;20万置后 · 库存名次作辅助</span></div>
       <div class="stations" id="stations"></div>
     </div>
 
@@ -311,10 +316,10 @@ function reverse(){
   const all=D.stations.filter(s=>s.stock>0);
   const stockRank={};
   all.slice().sort((a,b)=>b.stock-a.stock).forEach((s,i)=>stockRank[s.name]=i+1);
-  const list=all.slice().sort((a,b)=>b.pct-a.pct);
+  const list=all.slice().sort((a,b)=>(b.amt_stock>=200000)-(a.amt_stock>=200000)||b.pct-a.pct);
   document.getElementById('revlist').innerHTML=list.map((s,i)=>`
-    <div class="rev${i===0?' first':''}" data-s="${s.name}">
-      <div class="rno">${i<5?`倒数第<b>${CN[i]}</b>`:'<span class="rmuted">其他站</span>'}</div>
+    <div class="rev${i===0?' first':''}${s.amt_stock<200000?' low':''}" data-s="${s.name}">
+      <div class="rno">${i<5?`倒数第<b>${CN[i]}</b>`:s.amt_stock<200000?'<span class="rmuted">低库存站</span>':'<span class="rmuted">其他站</span>'}</div>
       <div class="rname">${s.name}</div>
       <div class="rqty num">${s.pct}<small>%</small></div>
       <div class="rsub">库存 ${fmt(s.stock/10)} 条 · <span class="subrank">库存第${stockRank[s.name]}</span></div>
@@ -375,12 +380,12 @@ function stations(){
   const all=D.stations.filter(s=>s.stock>0);
   const stockRank={};
   all.slice().sort((a,b)=>b.stock-a.stock).forEach((s,i)=>stockRank[s.name]=i+1);
-  const list=all.slice().sort((a,b)=>b.pct-a.pct);
+  const list=all.slice().sort((a,b)=>(b.amt_stock>=200000)-(a.amt_stock>=200000)||b.pct-a.pct);
   box.innerHTML=list.map((s,i)=>{
     const on=scope===s.name;
-    return `<div class="station${on?' on':''}" data-s="${s.name}">
+    return `<div class="station${on?' on':''}${s.amt_stock<200000?' low':''}" data-s="${s.name}">
       <div class="st-top">
-        <div class="st-name"><span class="rk num">${String(i+1).padStart(2,'0')}</span>${s.name}${i<5?`<span class="rankbadge${i===0?' first':''}">倒数第${CN[i]}</span>`:''}${s.miss>0?'<span class="zero">缺'+s.miss+'月</span>':''}</div>
+        <div class="st-name"><span class="rk num">${String(i+1).padStart(2,'0')}</span>${s.name}${i<5?`<span class="rankbadge${i===0?' first':''}">倒数第${CN[i]}</span>`:''}${s.amt_stock<200000?'<span class="lowtag">库存&lt;20万</span>':''}${s.miss>0?'<span class="zero">缺'+s.miss+'月</span>':''}</div>
         <div class="st-val"><b class="num">${s.pct}%</b> 占比 · 库存 ${fmt(s.stock/10)} 条<span class="subrank">库存第${stockRank[s.name]}</span></div>
       </div>
       <div class="bar"><i class="a1" style="width:${(s.a1||0)/s.stock*100}%"></i><i class="a2" style="width:${(s.a2||0)/s.stock*100}%"></i><i class="a3" style="width:${(s.a3||0)/s.stock*100}%"></i></div>
