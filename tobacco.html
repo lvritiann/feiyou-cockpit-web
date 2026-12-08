@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FBFAF8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#131211" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#07080B">
 <title>超长库龄烟草 · 截至 2026 年 11 月</title>
 <style>
 :root{
@@ -12,8 +11,7 @@
   --ink:#E7EAF0; --ink2:#8B93A3; --ink3:#49505E;
   --line:#1A1F28; --line2:#12161C;
   --cyan:#2ED3E8;
-  --green:#25C46A; --yellow:#C99A1B; --orange:#D9551E; --red:#A31616; --deepred:#6E0D0D;
-  --blue:#3B7DF6;
+  --green:#25C46A; --yellow:#C99A1B; --orange:#D9551E; --red:#A31616; --blue:#3B7DF6;
   --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -21,151 +19,162 @@ html{-webkit-text-size-adjust:100%}
 body{
   margin:0;background:var(--bg);color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;
-  font-size:16px;line-height:1.55;letter-spacing:-.003em;
-  -webkit-font-smoothing:antialiased;
+  font-size:15px;line-height:1.5;letter-spacing:-.003em;-webkit-font-smoothing:antialiased;
 }
 body::before{
   content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   background-image:linear-gradient(rgba(120,200,255,.022) 1px,transparent 1px),
                    linear-gradient(90deg,rgba(120,200,255,.022) 1px,transparent 1px);
   background-size:44px 44px;
-  -webkit-mask-image:radial-gradient(ellipse 120% 70% at 50% 0%,#000 20%,transparent 72%);
-  mask-image:radial-gradient(ellipse 120% 70% at 50% 0%,#000 20%,transparent 72%);
+  -webkit-mask-image:radial-gradient(ellipse 130% 60% at 50% 0%,#000 20%,transparent 75%);
+  mask-image:radial-gradient(ellipse 130% 60% at 50% 0%,#000 20%,transparent 75%);
 }
-.wrap{position:relative;z-index:1;max-width:1020px;margin:0 auto;padding:0 24px 90px}
+.wrap{position:relative;z-index:1;width:100%;max-width:1920px;margin:0 auto;padding:0 clamp(14px,1.6vw,30px) 42px}
 b,strong{font-weight:600}
 .num{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 
-header{padding:54px 0 30px;border-bottom:1px solid var(--line)}
-.kicker{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);font-weight:600;margin:0 0 16px}
+/* ---------- header ---------- */
+header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding:24px 0 20px;border-bottom:1px solid var(--line)}
+.kicker{display:flex;align-items:center;gap:8px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);font-weight:600;margin:0 0 10px}
 .kicker::before{content:'';width:6px;height:6px;background:var(--cyan);border-radius:50%;box-shadow:0 0 10px var(--cyan);animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-h1{font-size:clamp(32px,5vw,48px);line-height:1.02;letter-spacing:-.035em;font-weight:700;margin:0 0 16px;
+h1{font-size:clamp(28px,3vw,42px);line-height:1.02;letter-spacing:-.035em;font-weight:700;margin:0 0 8px;
    background:linear-gradient(180deg,#FFFFFF 20%,#9BA6B8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lede{font-size:16.5px;color:var(--ink2);margin:0;max-width:38em;line-height:1.65}
+.lede{font-size:13.5px;color:var(--ink2);margin:0;line-height:1.6}
 .lede b{color:var(--ink)}
 .lede .num{color:var(--cyan)}
-
-.picker{display:flex;flex-wrap:wrap;gap:6px;margin:28px 0 0}
-.chip{
-  border:1px solid var(--line);background:rgba(255,255,255,.015);color:var(--ink2);
-  font-family:inherit;font-size:13px;padding:7px 13px;border-radius:5px;cursor:pointer;
-  transition:all .18s cubic-bezier(.22,1,.36,1);letter-spacing:.01em;
-}
+.picker{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;max-width:56vw}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.015);color:var(--ink2);
+  font-family:inherit;font-size:12px;padding:6px 10px;border-radius:5px;cursor:pointer;
+  transition:all .18s cubic-bezier(.22,1,.36,1);letter-spacing:.01em;white-space:nowrap}
 .chip:hover{border-color:rgba(46,211,232,.4);color:var(--ink)}
 .chip[aria-pressed="true"]{background:rgba(46,211,232,.1);color:var(--cyan);border-color:rgba(46,211,232,.55);
   box-shadow:0 0 0 1px rgba(46,211,232,.12),0 0 18px -6px rgba(46,211,232,.5)}
-.chip .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--red);margin-left:6px;vertical-align:1px}
+.chip .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--red);margin-left:5px;vertical-align:1px}
 .chip[aria-pressed="true"] .dot{background:var(--cyan)}
 
-section{margin-top:56px}
-.shead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:20px;
-  padding-bottom:10px;border-bottom:1px solid var(--line)}
-h2{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--ink2);margin:0}
-.snote{font-size:12px;color:var(--ink3);font-family:var(--mono)}
+/* ---------- cards ---------- */
+.card{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.030),rgba(255,255,255,.005));
+  border:1px solid var(--line);border-radius:9px;padding:16px 18px}
+.card::before{content:'';position:absolute;left:0;top:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(46,211,232,.30),transparent)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.kpi{padding:15px 18px}
+.kpi small{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);font-family:var(--mono);margin-bottom:6px}
+.kpi em{font-style:normal;font-family:var(--mono);font-size:clamp(25px,2.5vw,36px);font-weight:600;letter-spacing:-.04em;line-height:1}
+.kpi .unit{font-size:12px;color:var(--ink3);margin-left:5px;font-family:var(--mono);letter-spacing:0}
+.kpi .sub{font-size:11.5px;color:var(--ink3);margin-top:7px;font-family:var(--mono)}
+.kpi .glow{position:absolute;right:-20px;top:-30px;width:110px;height:110px;border-radius:50%;filter:blur(38px);opacity:.16;pointer-events:none}
 
-.main{display:grid;grid-template-columns:280px 1fr;gap:48px;align-items:center}
-@media (max-width:780px){.main{grid-template-columns:1fr;gap:30px}}
-.donut-wrap{position:relative;width:280px;height:280px;margin:0 auto}
-.donut{transform:rotate(-90deg);overflow:visible}
-.donut circle{fill:none;stroke-width:16;stroke-linecap:butt;transition:stroke-dasharray .9s cubic-bezier(.22,1,.36,1),stroke-dashoffset .9s cubic-bezier(.22,1,.36,1)}
+.dash{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;margin-top:12px}
+.c-ring{grid-column:span 3}.c-rank{grid-column:span 6}.c-tier{grid-column:span 3}.c-list{grid-column:1/-1}
+.ct{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:13px}
+h2{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--ink2);margin:0}
+.snote{font-size:11px;color:var(--ink3);font-family:var(--mono);text-align:right}
+
+/* ---------- donut ---------- */
+.donut-wrap{position:relative;width:clamp(150px,13vw,196px);height:clamp(150px,13vw,196px);margin:2px auto 12px}
+.donut{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.donut circle{fill:none;stroke-width:18;stroke-linecap:butt;transition:stroke-dasharray .9s cubic-bezier(.22,1,.36,1),stroke-dashoffset .9s cubic-bezier(.22,1,.36,1)}
 .donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
-.donut-center em{font-style:normal;font-family:var(--mono);font-size:46px;font-weight:600;letter-spacing:-.04em;line-height:1;
-  color:#fff;text-shadow:0 0 32px rgba(255,90,60,.35)}
-.donut-center small{font-size:11.5px;color:var(--ink3);margin-top:8px;letter-spacing:.12em;text-transform:uppercase;font-family:var(--mono)}
-.legend{display:flex;flex-direction:column}
-.lg{display:grid;grid-template-columns:14px 1fr auto;gap:14px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line2)}
+.donut-center em{font-style:normal;font-family:var(--mono);font-size:clamp(28px,2.6vw,40px);font-weight:600;letter-spacing:-.04em;line-height:1;color:#fff;text-shadow:0 0 32px rgba(255,90,60,.35)}
+.donut-center small{font-size:10px;color:var(--ink3);margin-top:6px;letter-spacing:.12em;text-transform:uppercase;font-family:var(--mono)}
+.lg{display:grid;grid-template-columns:8px 1fr auto;gap:9px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line2)}
 .lg:last-child{border-bottom:0}
-.sw{width:8px;height:8px;border-radius:1px;margin-top:5px}
-.lg-name{font-size:15px;font-weight:500;letter-spacing:-.01em}
-.lg-desc{font-size:11.5px;color:var(--ink3);margin-top:3px;font-family:var(--mono)}
-.lg-val{text-align:right;font-size:20px;font-weight:600;font-family:var(--mono);letter-spacing:-.03em}
-.lg-val small{display:block;font-size:11px;font-weight:400;color:var(--ink3);margin-top:2px;letter-spacing:.08em}
+.sw{width:7px;height:7px;border-radius:1px;margin-top:4px}
+.lg-name{font-size:12.5px;font-weight:500}
+.lg-desc{font-size:10px;color:var(--ink3);margin-top:1px;font-family:var(--mono)}
+.lg-val{text-align:right;font-size:14px;font-weight:600;font-family:var(--mono);letter-spacing:-.03em;white-space:nowrap}
+.lg-val small{font-size:10px;font-weight:400;color:var(--ink3);margin-left:3px}
 
-.station{padding:15px 0 15px 0;border-bottom:1px solid var(--line2);cursor:pointer;transition:background .16s,box-shadow .16s}
+/* ---------- ranking ---------- */
+.stations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
+.station{padding:8px 0 9px;border-bottom:1px solid var(--line2);cursor:pointer;transition:background .16s,box-shadow .16s}
 .station:hover{background:rgba(255,255,255,.018)}
-.station.on{background:rgba(46,211,232,.05);box-shadow:inset 2px 0 0 var(--cyan);padding-left:12px}
-.st-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:10px}
-.st-name{font-size:15.5px;font-weight:600;letter-spacing:-.01em}
-.st-name .zero{font-size:11px;font-weight:400;color:var(--ink3);margin-left:8px;font-family:var(--mono)}
-.st-val{font-size:13px;color:var(--ink2);white-space:nowrap;font-family:var(--mono)}
-.st-val b{font-size:16px;color:var(--ink);font-weight:600;letter-spacing:-.02em}
-.rk{display:inline-block;width:2.3em;font-family:var(--mono);font-size:11px;color:var(--ink3);font-weight:600;letter-spacing:.04em}
-.bar{display:flex;height:6px;border-radius:0;overflow:hidden;background:#0F1218;gap:1px}
+.station.on{background:rgba(46,211,232,.05);box-shadow:inset 2px 0 0 var(--cyan);padding-left:9px}
+.st-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.st-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-name .zero{font-size:10px;font-weight:400;color:var(--ink3);margin-left:5px;font-family:var(--mono)}
+.st-val{font-size:10.5px;color:var(--ink2);white-space:nowrap;font-family:var(--mono)}
+.st-val b{font-size:13px;color:var(--ink);font-weight:600}
+.rk{display:inline-block;width:2.2em;font-family:var(--mono);font-size:10px;color:var(--ink3);font-weight:600;letter-spacing:.04em}
+.bar{display:flex;height:5px;border-radius:0;overflow:hidden;background:#0F1218;gap:1px}
 .bar i{display:block;height:100%;width:0;transition:width .95s cubic-bezier(.22,1,.36,1)}
-.bar i.a1{background:var(--yellow)}
-.bar i.a2{background:var(--orange)}
-.bar i.a3{background:var(--red)}
+.bar i.a1{background:var(--yellow)}.bar i.a2{background:var(--orange)}.bar i.a3{background:var(--red)}
+.rankbadge{display:inline-block;min-width:16px;text-align:center;font-family:var(--mono);font-size:9.5px;color:var(--cyan);border:1px solid rgba(46,211,232,.28);border-radius:2px;margin-left:5px}
 
-.stack{display:flex;height:8px;background:#0F1218;gap:1px;margin-bottom:22px}
+/* ---------- tiers ---------- */
+.stack{display:flex;height:9px;background:#0F1218;gap:1px;margin-bottom:15px}
 .stack i{display:block;height:100%;width:0;transition:width .95s cubic-bezier(.22,1,.36,1)}
-.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.tier small{display:block;font-size:11px;color:var(--ink3);margin-bottom:8px;letter-spacing:.14em;text-transform:uppercase;font-family:var(--mono)}
-.tier em{font-style:normal;font-family:var(--mono);font-size:28px;font-weight:600;letter-spacing:-.03em}
-.tier span{font-size:11.5px;color:var(--ink3);margin-left:6px;font-family:var(--mono)}
+.tier{display:grid;grid-template-columns:1fr auto;align-items:center;padding:9px 0;border-bottom:1px solid var(--line2)}
+.tier:last-child{border-bottom:0}
+.tier small{font-size:11px;color:var(--ink2);font-weight:500}
+.tier em{font-style:normal;font-family:var(--mono);font-size:19px;font-weight:600;letter-spacing:-.03em}
+.tier span{display:block;font-size:10px;color:var(--ink3);font-family:var(--mono);margin-top:2px}
 
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
-.filters input{
-  flex:1 1 220px;min-width:180px;border:1px solid var(--line);background:var(--panel);color:var(--ink);
-  font-family:var(--mono);font-size:13.5px;padding:10px 13px;border-radius:5px;outline:none;transition:border-color .18s;
-}
+/* ---------- detail table ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}
+.filters input{flex:0 1 290px;border:1px solid var(--line);background:var(--panel);color:var(--ink);
+  font-family:var(--mono);font-size:12.5px;padding:8px 11px;border-radius:5px;outline:none;transition:border-color .18s}
 .filters input:focus{border-color:rgba(46,211,232,.55);box-shadow:0 0 0 3px rgba(46,211,232,.07)}
 .filters input::placeholder{color:var(--ink3)}
 .sel{border:1px solid var(--line);background:var(--panel);color:var(--ink);font-family:var(--mono);
-  font-size:13px;padding:10px 11px;border-radius:5px;outline:none;cursor:pointer}
-
+  font-size:12px;padding:8px 10px;border-radius:5px;outline:none;cursor:pointer}
 .tbl{border-top:1px solid var(--line)}
-.thead,.trow{display:grid;grid-template-columns:1.7fr .7fr .6fr .8fr;gap:14px;align-items:center;padding:13px 4px;border-bottom:1px solid var(--line2)}
-.thead{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);padding:10px 4px;font-family:var(--mono)}
+.thead,.trow{display:grid;grid-template-columns:minmax(190px,2.2fr) .65fr .75fr .8fr .85fr .8fr;gap:12px;align-items:center;padding:9px 4px;border-bottom:1px solid var(--line2)}
+.thead{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);padding:8px 4px;font-family:var(--mono)}
 .trow{cursor:pointer;transition:background .16s}
 .trow:hover{background:rgba(255,255,255,.022)}
-.t-name{font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
-.t-meta{font-size:11.5px;color:var(--ink3);margin-top:3px;font-family:var(--mono)}
-.t-bar{height:3px;background:#0F1218;overflow:hidden;margin-top:7px}
+.t-name{font-size:13.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t-meta{font-size:10.5px;color:var(--ink3);margin-top:2px;font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t-bar{height:3px;background:#0F1218;overflow:hidden;margin-top:5px}
 .t-bar i{display:block;height:100%;width:0;background:var(--orange);transition:width .8s cubic-bezier(.22,1,.36,1)}
-.t-band{font-size:11.5px;font-family:var(--mono);letter-spacing:.02em}
-.t-qty{font-size:16px;font-weight:600;text-align:right;white-space:nowrap;font-family:var(--mono);letter-spacing:-.02em}
-.t-qty small{font-size:10.5px;font-weight:400;color:var(--ink3);margin-left:2px}
-.t-age{font-size:11.5px;color:var(--ink2);text-align:right;white-space:nowrap;font-family:var(--mono)}
-.more{display:block;margin:24px auto 0;border:1px solid var(--line);background:transparent;color:var(--ink2);
-  font-family:var(--mono);font-size:12.5px;padding:10px 24px;border-radius:5px;cursor:pointer;letter-spacing:.06em;transition:all .18s}
+.t-band{font-size:11px;font-family:var(--mono)}
+.t-qty{font-size:14px;font-weight:600;text-align:right;white-space:nowrap;font-family:var(--mono)}
+.t-qty small{font-size:10px;font-weight:400;color:var(--ink3);margin-left:2px}
+.t-age{font-size:11px;color:var(--ink2);text-align:right;white-space:nowrap;font-family:var(--mono)}
+.t-age.hot{color:var(--red);font-weight:600}
+.t-amt{font-size:12.5px;text-align:right;white-space:nowrap;font-family:var(--mono)}
+.more{display:block;margin:16px auto 2px;border:1px solid var(--line);background:transparent;color:var(--ink2);
+  font-family:var(--mono);font-size:12px;padding:8px 22px;border-radius:5px;cursor:pointer;letter-spacing:.06em;transition:all .18s}
 .more:hover{border-color:rgba(46,211,232,.45);color:var(--cyan)}
-.empty{padding:48px;text-align:center;color:var(--ink3);font-size:14px;font-family:var(--mono)}
+.empty{padding:34px;text-align:center;color:var(--ink3);font-size:13px;font-family:var(--mono)}
 
+/* ---------- footer / drawer ---------- */
+footer{margin-top:14px;padding:14px 18px;border:1px solid var(--line2);border-radius:8px;background:rgba(255,255,255,.012);
+  font-size:11px;color:var(--ink3);line-height:1.75;font-family:var(--mono)}
+footer b{color:var(--ink2);font-weight:600}
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.7);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
 .scrim.on{opacity:1;pointer-events:auto}
-.sheet{
-  position:fixed;left:0;right:0;bottom:0;z-index:50;margin:0 auto;max-width:660px;
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;margin:0 auto;max-width:680px;
   background:var(--panel);border-top:1px solid rgba(46,211,232,.35);
   box-shadow:0 -20px 60px -20px rgba(46,211,232,.22);
   transform:translateY(102%);transition:transform .4s cubic-bezier(.22,1,.36,1);
-  padding:12px 28px calc(30px + env(safe-area-inset-bottom));max-height:86vh;overflow:auto;
-}
+  padding:12px 26px calc(26px + env(safe-area-inset-bottom));max-height:86vh;overflow:auto}
 .sheet.on{transform:translateY(0)}
-.grab{width:34px;height:3px;border-radius:2px;background:var(--line);margin:0 auto 22px;cursor:grab}
-.sheet h3{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:0 0 5px}
-.sheet .sub{font-size:12px;color:var(--ink3);margin:0 0 24px;font-family:var(--mono)}
-.kv{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line2)}
-.kv>div{background:var(--panel);padding:15px 16px}
-.kv small{display:block;font-size:10px;color:var(--ink3);letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px;font-family:var(--mono)}
-.kv em{font-style:normal;font-size:19px;font-weight:600;font-family:var(--mono);letter-spacing:-.02em}
-.kv .sub2{font-size:11px;color:var(--ink3);margin-top:4px;font-family:var(--mono)}
-.note{font-size:13px;color:var(--ink2);margin-top:22px;line-height:1.7;padding-top:18px;border-top:1px solid var(--line2)}
-
-footer{margin-top:70px;padding-top:24px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink3);line-height:1.85;font-family:var(--mono)}
-footer b{color:var(--ink2);font-weight:600}
-
-@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.rise{animation:rise .6s cubic-bezier(.22,1,.36,1) both}
-.rise:nth-of-type(2){animation-delay:.05s}
-.rise:nth-of-type(3){animation-delay:.1s}
-.rise:nth-of-type(4){animation-delay:.15s}
+.grab{width:34px;height:3px;border-radius:2px;background:var(--line);margin:0 auto 18px;cursor:grab}
+.sheet h3{font-size:21px;font-weight:700;margin:0 0 4px}
+.sheet .sub{font-size:11px;color:var(--ink3);margin:0 0 18px;font-family:var(--mono)}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line2)}
+.kv>div{background:var(--panel);padding:12px 13px}
+.kv small{display:block;font-size:9.5px;color:var(--ink3);letter-spacing:.14em;text-transform:uppercase;margin-bottom:5px;font-family:var(--mono)}
+.kv em{font-style:normal;font-size:17px;font-weight:600;font-family:var(--mono)}
+.kv .sub2{font-size:10.5px;color:var(--ink3);margin-top:3px;font-family:var(--mono)}
+.note{font-size:12px;color:var(--ink2);margin-top:17px;line-height:1.7;padding-top:14px;border-top:1px solid var(--line2)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rise{animation:rise .55s cubic-bezier(.22,1,.36,1) both}
+@media (max-width:1180px){
+  .c-ring{grid-column:span 4}.c-rank{grid-column:span 8}.c-tier{grid-column:span 12}
+  .tier{display:inline-grid;width:32%;padding-right:14px}
+  .picker{max-width:100%}
+}
 @media (max-width:780px){
-  .thead,.trow{grid-template-columns:1.6fr .55fr .75fr;gap:10px}
-  .t-band{display:none}
-  .tiers{gap:16px}
-  .tier em{font-size:22px}
-  .main{gap:26px}
+  header{grid-template-columns:1fr;gap:14px}.picker{justify-content:flex-start}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .c-ring,.c-rank,.c-tier{grid-column:1/-1}
+  .stations{grid-template-columns:1fr}
+  .thead,.trow{grid-template-columns:minmax(150px,1.7fr) .7fr .8fr;gap:8px}
+  .t-band,.t-amt{display:none}
+  footer{font-size:10.5px}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
 </style>
@@ -173,64 +182,70 @@ footer b{color:var(--ink2);font-weight:600}
 <body>
 <div class="wrap">
   <header class="rise">
-    <p class="kicker">超半年未动销</p>
-    <h1>超长库龄烟草</h1>
-    <p class="lede">截至 2026 年 11 月底，10 座涉烟加油站共压着 <b><span class="num" id="lede6">—</span> 条</b>半年以上没卖动的烟，金额 <b><span class="num" id="ledeA">—</span> 万元</b>。选一个站，看它自己的清单。</p>
+    <div>
+      <p class="kicker">超半年未动销 · 全屏监控</p>
+      <h1>超长库龄烟草</h1>
+      <p class="lede">截至 2026 年 11 月底，10 座涉烟加油站压着 <b><span class="num" id="lede6">—</span> 条</b>半年以上没卖动的烟，金额 <b><span class="num" id="ledeA">—</span> 万元</b>。点站名可下钻。</p>
+    </div>
     <div class="picker" id="picker"></div>
   </header>
 
-  <section class="rise">
-    <div class="shead"><h2>库龄构成</h2><span class="snote" id="scopeNote">全部 10 座站</span></div>
-    <div class="main">
+  <div class="kpis rise">
+    <div class="card kpi"><span class="glow" style="background:var(--cyan)"></span><small>总库存</small><em class="num" id="kStock">—</em><span class="unit">条</span><div class="sub" id="kStockSub">—</div></div>
+    <div class="card kpi"><span class="glow" style="background:var(--red)"></span><small>超半年库存</small><em class="num" id="kOver" style="color:var(--red)">—</em><span class="unit">条</span><div class="sub" id="kOverSub">按盒数 FIFO 反推</div></div>
+    <div class="card kpi"><span class="glow" style="background:var(--orange)"></span><small>超半年金额</small><em class="num" id="kAmt" style="color:var(--orange)">—</em><span class="unit">万元</span><div class="sub" id="kAmtSub">—</div></div>
+    <div class="card kpi"><span class="glow" style="background:var(--yellow)"></span><small>金额占比</small><em class="num" id="kPct" style="color:var(--yellow)">—</em><span class="unit">%</span><div class="sub" id="kPctSub">超半年 ÷ 总库存金额</div></div>
+  </div>
+
+  <div class="dash">
+    <div class="card c-ring rise">
+      <div class="ct"><h2>库龄构成</h2><span class="snote" id="scopeNote">全部 10 站</span></div>
       <div class="donut-wrap">
-        <svg class="donut" viewBox="0 0 200 200" width="260" height="260" aria-hidden="true">
+        <svg class="donut" viewBox="0 0 200 200" aria-hidden="true">
           <circle cx="100" cy="100" r="78" stroke="var(--line2)" stroke-width="26"></circle>
           <circle id="arc1" cx="100" cy="100" r="78" stroke="var(--yellow)" stroke-dasharray="0 490" stroke-dashoffset="0"></circle>
           <circle id="arc2" cx="100" cy="100" r="78" stroke="var(--orange)" stroke-dasharray="0 490" stroke-dashoffset="0"></circle>
           <circle id="arc3" cx="100" cy="100" r="78" stroke="var(--red)" stroke-dasharray="0 490" stroke-dashoffset="0"></circle>
         </svg>
-        <div class="donut-center">
-          <em class="num" id="ringTotal">0</em>
-          <small>条 · 超半年</small>
-        </div>
+        <div class="donut-center"><em class="num" id="ringTotal">0</em><small>条 · 超半年</small></div>
       </div>
       <div class="legend" id="legend"></div>
     </div>
-  </section>
 
-  <section class="rise">
-    <div class="shead"><h2>各站分布</h2><span class="snote">点站名可下钻</span></div>
-    <div id="stations"></div>
-  </section>
-
-  <section class="rise">
-    <div class="shead"><h2>动销结构</h2><span class="snote">库销比 = 近半年销量 ÷ 当前库存</span></div>
-    <div class="stack" id="stack"></div>
-    <div class="tiers" id="tiers"></div>
-  </section>
-
-  <section class="rise">
-    <div class="shead"><h2>逐品规清单</h2><span class="snote" id="listCount"></span></div>
-    <div class="filters">
-      <input id="q" type="search" placeholder="搜品名、条码" autocomplete="off">
-      <select class="sel" id="bandSel">
-        <option value="over6">超半年</option>
-        <option value="a3">12 个月以上</option>
-        <option value="slow">滞销</option>
-        <option value="all">全部有库存</option>
-      </select>
+    <div class="card c-rank rise">
+      <div class="ct"><h2>各站排名 · 按超半年金额</h2><span class="snote">点站名下钻 · 颜色越深库龄越久</span></div>
+      <div class="stations" id="stations"></div>
     </div>
-    <div class="tbl">
-      <div class="thead"><span>品规 / 站点</span><span>档位</span><span style="text-align:right">库存</span><span style="text-align:right">库龄</span></div>
-      <div id="list"></div>
+
+    <div class="card c-tier rise">
+      <div class="ct"><h2>动销结构</h2><span class="snote">近半年销量 ÷ 库存</span></div>
+      <div class="stack" id="stack"></div>
+      <div id="tiers"></div>
     </div>
-    <button class="more" id="more" hidden>显示更多</button>
-  </section>
+
+    <div class="card c-list rise">
+      <div class="ct"><h2>逐品规清单</h2><span class="snote" id="listCount">—</span></div>
+      <div class="filters">
+        <input id="q" type="search" placeholder="搜品名、条码、站点" autocomplete="off">
+        <select class="sel" id="bandSel">
+          <option value="over6">超半年</option>
+          <option value="a3">12 个月以上</option>
+          <option value="slow">滞销</option>
+          <option value="all">全部有库存</option>
+        </select>
+      </div>
+      <div class="tbl">
+        <div class="thead"><span>品规 / 站点</span><span>动销</span><span style="text-align:right">库存</span><span style="text-align:right">库龄</span><span style="text-align:right">金额</span><span style="text-align:right">可售</span></div>
+        <div id="list"></div>
+      </div>
+      <button class="more" id="more" hidden>显示更多</button>
+    </div>
+  </div>
 
   <footer>
-    <p><b>库龄算法（FIFO 反推）</b>：超半年库存 = 11 月末库存 − 6~11 月累计进货。近半年进的货最多只能构成这么多库存，减不掉的部分必然是半年前进的。数据源为 17 份烟草月报的逐月进销存（进销存恒等式 15,589 行全部自洽）。<br>
-    <b>为什么不用「末次销售日」</b>：某品规可能一直在零星卖，末次销售看着很新，但卖的是老货、库存压了十几个月的例子大量存在（宁陕库存可售 15 个月，照金南 38.6 个月）。末次动销只能识别「完全没卖过」的品规，会严重低估。</p>
-    <p><b>三档</b>按库销比重算（近半年销量 ÷ 库存），站内填报的「市场情况」仅作对照。华山 11 月 1 日停业，单独列示。数据更新至 2026-11-30。</p>
+    <b>库龄算法（FIFO 反推）</b>：超半年库存 = 11 月末库存 − 6~11 月累计进货；三段分别为 6–9 月、9–11 月、11 月以上。数据源为 17 份烟草月报逐月进销存（15,589 行恒等式全部自洽）＋本地月报＋category.db 流水。<br>
+    <b>为什么不用「末次销售日」</b>：品规可能一直零星卖，但卖的是老货、库存压了十几个月（宁陕可售 15 个月、照金南 38.6 个月）。末次动销会严重低估。<br>
+    <b>三档</b>按库销比重算：≥1 畅销（绿）／0.3–1 一般（蓝）／&lt;0.3 滞销（橙）。华山 11 月 1 日停业单列。数据更新至 2026-11-30。
   </footer>
 </div>
 
@@ -249,9 +264,8 @@ const fmt=(n,d=0)=>Number(n).toLocaleString('zh-CN',{minimumFractionDigits:d,max
 const K=D.kpi;
 const C=['var(--yellow)','var(--orange)','var(--red)'];
 const TC={'畅销':'var(--green)','一般':'var(--blue)','滞销':'var(--orange)'};
-const AC={'a1':'var(--yellow)','a2':'var(--orange)','a3':'var(--red)'};
 
-let scope='ALL', band='over6', kw='', shown=40;
+let scope='ALL', band='over6', kw='', shown=60;
 const maxQ=Math.max(...D.items.map(x=>x.q),1);
 
 function byScope(){
@@ -261,11 +275,21 @@ function byScope(){
   const a1=items.reduce((a,b)=>a+Math.max(0,b.o6-b.o9),0);
   const a2=items.reduce((a,b)=>a+Math.max(0,b.o9-b.o11),0);
   const a3=items.reduce((a,b)=>a+b.o11,0);
-  return {kpi:{over6:st.over6,amt6:st.amt6,n6:st.n,pct:st.pct,stock:st.stock,amt:st.amt_stock},
-          aging:[{band:'6–9 个月',desc:'半年前进的货',n:0,stock:a1,amt:0},
-                 {band:'9–11 个月',desc:'三个季度前进的货',n:0,stock:a2,amt:0},
-                 {band:'11 个月以上',desc:'年初就压在库里',n:0,stock:a3,amt:0}],
+  return {kpi:{stock:st.stock,amt:st.amt_stock,over6:st.over6,amt6:st.amt6,pct:st.pct},
+          aging:[{band:'6–9 个月',desc:'半年前进的货',stock:a1},
+                 {band:'9–11 个月',desc:'三个季度前进的货',stock:a2},
+                 {band:'11 个月以上',desc:'年初就压在库里',stock:a3}],
           items, stations:[st]};
+}
+
+function kpis(){
+  const d=byScope(), k=d.kpi;
+  document.getElementById('kStock').textContent=fmt(k.stock/10);
+  document.getElementById('kStockSub').textContent=scope==='ALL'?'10 座涉烟站':'当前站点';
+  document.getElementById('kOver').textContent=fmt(k.over6/10);
+  document.getElementById('kAmt').textContent=fmt(k.amt6/10000,1);
+  document.getElementById('kAmtSub').textContent=scope==='ALL'?'全公司超期压货金额':'本站超期压货金额';
+  document.getElementById('kPct').textContent=scope==='ALL'?K.amtpct:k.pct;
 }
 
 function renderPicker(){
@@ -278,7 +302,7 @@ function renderPicker(){
     const b=e.target.closest('.chip'); if(!b) return;
     scope=b.dataset.s;
     [...el.children].forEach(x=>x.setAttribute('aria-pressed', x===b));
-    shown=40; renderAll();
+    shown=60; renderAll();
   });
 }
 
@@ -294,24 +318,22 @@ function ring(){
   });
   document.getElementById('ringTotal').textContent=fmt(d.kpi.over6/10);
   document.getElementById('legend').innerHTML=d.aging.map((a,i)=>`
-    <div class="lg">
-      <span class="sw" style="background:${C[i]}"></span>
+    <div class="lg"><span class="sw" style="background:${C[i]}"></span>
       <div><div class="lg-name">${a.band}</div><div class="lg-desc">${a.desc}</div></div>
-      <div class="lg-val num">${fmt(a.stock/10)}<small>条</small></div>
-    </div>`).join('');
+      <div class="lg-val num">${fmt(a.stock/10)}<small>条</small></div></div>`).join('');
   document.getElementById('scopeNote').textContent = scope==='ALL'?'全部 10 座站':scope+' 站';
 }
 
 function stations(){
   const box=document.getElementById('stations');
-  const list = D.stations.filter(s=>s.stock>0).slice().sort((a,b)=>b.amt6-a.amt6);
+  const list=D.stations.filter(s=>s.stock>0).slice().sort((a,b)=>b.amt6-a.amt6);
   const mx=Math.max(...list.map(s=>s.over6||0),1);
   box.innerHTML=list.map((s,i)=>{
-    const on = scope===s.name;
+    const on=scope===s.name;
     return `<div class="station${on?' on':''}" data-s="${s.name}">
       <div class="st-top">
-        <div class="st-name"><span class="rk num">${String(i+1).padStart(2,'0')}</span>${s.name}${s.over6>0?'':'<span class="zero">无超半年</span>'}${s.miss>0?'<span class="zero">填报缺 '+s.miss+' 月</span>':''}</div>
-        <div class="st-val"><b class="num">${fmt(s.over6/10)}</b> 条 · ${fmt(s.amt6/10000,1)} 万 · 占本站 ${s.pct}%</div>
+        <div class="st-name"><span class="rk num">${String(i+1).padStart(2,'0')}</span>${s.name}${i<3?'<span class="rankbadge">TOP'+(i+1)+'</span>':''}${s.miss>0?'<span class="zero">缺'+s.miss+'月</span>':''}</div>
+        <div class="st-val"><b class="num">${fmt(s.over6/10)}</b> 条 · ${fmt(s.amt6/10000,1)} 万 · ${s.pct}%</div>
       </div>
       <div class="bar"><i class="a1" style="width:${(s.a1||0)/mx*100}%"></i><i class="a2" style="width:${(s.a2||0)/mx*100}%"></i><i class="a3" style="width:${(s.a3||0)/mx*100}%"></i></div>
     </div>`;
@@ -319,7 +341,7 @@ function stations(){
   box.querySelectorAll('.station').forEach(el=>el.addEventListener('click',()=>{
     scope=el.dataset.s;
     [...document.getElementById('picker').children].forEach(x=>x.setAttribute('aria-pressed', x.dataset.s===scope));
-    shown=40; renderAll();
+    shown=60; renderAll();
     document.querySelector('header').scrollIntoView({behavior:'smooth',block:'start'});
   }));
 }
@@ -334,8 +356,7 @@ function tiers(){
     `<i style="background:${TC[k]};width:${g[k]/tot*100}%"></i>`).join('');
   document.getElementById('tiers').innerHTML=['畅销','一般','滞销'].map(k=>{
     const n=act.filter(x=>x.b===k).length;
-    return `<div class="tier"><small><span style="color:${TC[k]}">■</span> ${k}</small>
-      <em class="num">${fmt(g[k]/10)}</em><span>条 / ${n} 品规</span></div>`;
+    return `<div class="tier"><div><small><span style="color:${TC[k]}">■</span> ${k}</small><span>${n} 个品规</span></div><em class="num">${fmt(g[k]/10)}<span style="font-size:10px;color:var(--ink3);font-weight:400"> 条</span></em></div>`;
   }).join('');
 }
 
@@ -346,25 +367,25 @@ function pool(){
   else if(band==='a3') a=a.filter(x=>x.o6>0&&x.a>365);
   else if(band==='slow') a=a.filter(x=>x.b==='滞销'&&x.q>0);
   if(kw){const k=kw.trim();a=a.filter(x=>x.n.includes(k)||x.c.includes(k)||x.s.includes(k));}
-  return a;
+  return a.sort((x,y)=>y.am-x.am);
 }
 
 function list(){
   const a=pool();
-  document.getElementById('listCount').textContent=a.length+' 个品规';
+  document.getElementById('listCount').textContent=a.length+' 个品规 · 按金额排序';
   const box=document.getElementById('list');
   if(!a.length){box.innerHTML='<div class="empty">该条件下没有品规</div>';document.getElementById('more').hidden=true;return;}
   box.innerHTML=a.slice(0,shown).map(x=>{
-    const ageTxt = x.o11>0?'11 个月以上':(x.o9>0?'9–11 个月':'6–9 个月');
-    const mo = x.ra?6/x.ra:0;
-    const sellTxt = !x.ra?'近半年零销量':(mo>24?'库存超 2 年':(mo>1?'可售约 '+Math.round(mo)+' 个月':'可售不足 1 个月'));
+    const ageTxt=x.o11>0?'11 个月以上':(x.o9>0?'9–11 个月':'6–9 个月');
+    const mo=x.ra?6/x.ra:0;
+    const sellTxt=!x.ra?'零销量':(mo>24?'>24 月':(mo>1?Math.round(mo)+' 月':'<1 月'));
     return `<div class="trow" data-i="${D.items.indexOf(x)}">
-      <div><div class="t-name">${x.n}</div>
-        <div class="t-meta">${x.s}${x.d&&x.d!==x.s?' · '+x.d:''} · ${sellTxt}</div>
-        <div class="t-bar"><i style="width:${x.q/maxQ*100}%"></i></div></div>
+      <div><div class="t-name">${x.n}</div><div class="t-meta">${x.s}${x.d&&x.d!==x.s?' · '+x.d:''} · 条码 ${x.c}</div><div class="t-bar"><i style="width:${x.q/maxQ*100}%"></i></div></div>
       <div class="t-band" style="color:${TC[x.b]||'var(--ink2)'}">${x.b}</div>
-      <div class="t-qty num">${fmt(x.q/10)}<small>条</small></div>
-      <div class="t-age">${x.o6>0?'<b>'+ageTxt+'</b>':ageTxt}</div>
+      <div class="t-qty num">${fmt(x.q/10,1)}<small>条</small></div>
+      <div class="t-age${x.o11>0?' hot':''}">${ageTxt}</div>
+      <div class="t-amt num">${fmt(x.am/10000,2)}<small>万</small></div>
+      <div class="t-age">${sellTxt}</div>
     </div>`;
   }).join('');
   const m=document.getElementById('more');
@@ -379,16 +400,18 @@ function openSheet(x){
   const mo=x.ra?6/x.ra:0;
   const sell=!x.ra?'半年零销量':(mo>24?'超 2 年':(mo>1?'约 '+Math.round(mo)+' 个月':'不足 1 个月'));
   document.getElementById('shKv').innerHTML=[
-    ['当前库存',fmt(x.q/10)+' 条',fmt(x.q)+' 盒'],
-    ['超半年',x.o6>0?fmt(x.o6/10)+' 条':'0',x.o6>0?fmt(x.am/10000,1)+' 万元':'—'],
+    ['当前库存',fmt(x.q/10,1)+' 条',fmt(x.q)+' 盒'],
+    ['超半年',x.o6>0?fmt(x.o6/10,1)+' 条':'0',x.o6>0?fmt(x.am/10000,2)+' 万元':'—'],
     ['库龄',age,x.o11>0?'年初就压在库里':(x.o9>0?'三个季度前进的货':'半年前进的货')],
     ['可售月数',sell,'按近半年月均销量'],
-    ['库存金额',fmt(x.am/10000,1)+' 万元',fmt(x.co)+' 元/盒'],
+    ['库存金额',fmt(x.am/10000,2)+' 万元',fmt(x.co)+' 元/盒成本'],
     ['库销比',x.ra!=null?x.ra.toFixed(2):'—','零售价 '+fmt(x.rt)+' 元/盒'],
     ['动销档位',x.b,'站内填报 '+(x.lb||'未标')],
+    ['站点',x.s,x.d&&x.d!==x.s?x.d:'—'],
+    ['条码',x.c||'—','品规级明细']
   ].map(([k,v,s])=>`<div><small>${k}</small><em>${v}</em><div class="sub2">${s}</div></div>`).join('');
   document.getElementById('shNote').textContent = x.o6>0
-    ? `现存 ${fmt(x.q/10)} 条里，有 ${fmt(x.o6/10)} 条是半年前进的货。按当前销速要卖 ${sell}，属于超期压货。`
+    ? `现存 ${fmt(x.q/10,1)} 条里，有 ${fmt(x.o6/10,1)} 条是半年前进的货。按当前销速要卖 ${sell}，属于超期压货。`
     : `近半年进的货占满了现有库存，没有可以确认的超半年部分。`;
   document.getElementById('sheet').classList.add('on');
   document.getElementById('scrim').classList.add('on');
@@ -411,11 +434,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();});
   window.addEventListener('mouseup',e2);window.addEventListener('touchend',e2);
 })();
 
-function renderAll(){ring();stations();tiers();list();}
+function renderAll(){kpis();ring();stations();tiers();list();}
 
-document.getElementById('bandSel').addEventListener('change',e=>{band=e.target.value;shown=40;list();});
-document.getElementById('q').addEventListener('input',e=>{kw=e.target.value;shown=40;list();});
-document.getElementById('more').addEventListener('click',()=>{shown+=80;list();});
+document.getElementById('bandSel').addEventListener('change',e=>{band=e.target.value;shown=60;list();});
+document.getElementById('q').addEventListener('input',e=>{kw=e.target.value;shown=60;list();});
+document.getElementById('more').addEventListener('click',()=>{shown+=100;list();});
 
 document.getElementById('lede6').textContent=fmt(K.over6/10);
 document.getElementById('ledeA').textContent=fmt(K.amt6/10000,1);
