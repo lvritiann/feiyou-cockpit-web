@@ -66,6 +66,7 @@ h1{font-size:clamp(28px,3vw,42px);line-height:1.02;letter-spacing:-.035em;font-w
 .rev.first{border-color:rgba(163,22,22,.7);background:rgba(163,22,22,.07);box-shadow:0 0 20px -8px rgba(163,22,22,.9)}
 .rev .rno{font-family:var(--mono);font-size:11.5px;color:var(--ink3);letter-spacing:.06em}
 .rev .rno b{color:var(--red);font-size:14px;letter-spacing:-.02em}
+.rev .rmuted{color:var(--ink3)}
 .rev.first .rno b{color:#FF5A5A;text-shadow:0 0 12px rgba(255,90,90,.5)}
 .rev .rname{font-size:14px;font-weight:600;margin:3px 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rev .rqty{font-size:17px;font-weight:600;color:var(--cyan)}
@@ -208,7 +209,7 @@ footer b{color:var(--ink2);font-weight:600}
   </header>
 
   <div class="card c-rev rise">
-    <div class="ct"><h2>库存倒数前五 · 库存越高名次越靠后</h2><span class="snote">倒数第一 = 库存最高 · 点卡片下钻</span></div>
+    <div class="ct"><h2>库存倒数榜 · 前五标注 · 库存越高名次越靠后</h2><span class="snote">前五标注倒数第一 = 库存最高 · 点卡片下钻</span></div>
     <div class="revlist" id="revlist"></div>
   </div>
 
@@ -235,7 +236,7 @@ footer b{color:var(--ink2);font-weight:600}
     </div>
 
     <div class="card c-rank rise">
-      <div class="ct"><h2>各站倒数前五 · 按总库存</h2><span class="snote">库存越高名次越靠后 · 点站名下钻</span></div>
+      <div class="ct"><h2>各站倒数排名 · 按总库存</h2><span class="snote">前五标注倒数 · 库存越高名次越靠后 · 点站名下钻</span></div>
       <div class="stations" id="stations"></div>
     </div>
 
@@ -306,11 +307,11 @@ function byScope(){
 }
 
 function reverse(){
-  const list=D.stations.filter(s=>s.stock>0).slice().sort((a,b)=>b.stock-a.stock).slice(0,5);
+  const list=D.stations.filter(s=>s.stock>0).slice().sort((a,b)=>b.stock-a.stock);
   const mx=Math.max(...list.map(s=>s.stock),1);
   document.getElementById('revlist').innerHTML=list.map((s,i)=>`
     <div class="rev${i===0?' first':''}" data-s="${s.name}">
-      <div class="rno">倒数第<b>${CN[i]||(i+1)}</b></div>
+      <div class="rno">${i<5?`倒数第<b>${CN[i]}</b>`:'<span class="rmuted">其他站</span>'}</div>
       <div class="rname">${s.name}</div>
       <div class="rqty num">${fmt(s.stock/10)}<small>条</small></div>
       <div class="rsub">超半年 ${fmt(s.over6/10)} 条 · ${fmt(s.amt_stock/10000,1)} 万</div>
@@ -368,13 +369,13 @@ function ring(){
 
 function stations(){
   const box=document.getElementById('stations');
-  const list=D.stations.filter(s=>s.stock>0).slice().sort((a,b)=>b.stock-a.stock).slice(0,5);
+  const list=D.stations.filter(s=>s.stock>0).slice().sort((a,b)=>b.stock-a.stock);
   const mx=Math.max(...list.map(s=>s.over6||0),1);
   box.innerHTML=list.map((s,i)=>{
     const on=scope===s.name;
     return `<div class="station${on?' on':''}" data-s="${s.name}">
       <div class="st-top">
-        <div class="st-name"><span class="rk num">${String(i+1).padStart(2,'0')}</span>${s.name}<span class="rankbadge${i===0?' first':''}">倒数第${CN[i]||(i+1)}</span>${s.miss>0?'<span class="zero">缺'+s.miss+'月</span>':''}</div>
+        <div class="st-name"><span class="rk num">${String(i+1).padStart(2,'0')}</span>${s.name}${i<5?`<span class="rankbadge${i===0?' first':''}">倒数第${CN[i]}</span>`:''}${s.miss>0?'<span class="zero">缺'+s.miss+'月</span>':''}</div>
         <div class="st-val"><b class="num">${fmt(s.stock/10)}</b> 条库存 · ${fmt(s.amt_stock/10000,1)} 万</div>
       </div>
       <div class="bar"><i class="a1" style="width:${(s.a1||0)/mx*100}%"></i><i class="a2" style="width:${(s.a2||0)/mx*100}%"></i><i class="a3" style="width:${(s.a3||0)/mx*100}%"></i></div>
