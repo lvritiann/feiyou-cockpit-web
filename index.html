@@ -267,6 +267,29 @@ if (typeof echarts === 'undefined') {
     .rf-row .pct,.rf-head .pct{width:44px}
     .rf-box{padding:12px 12px}
   }
+
+  /* ══════════ 同比指标卡（月度同比图 c4 专用） ══════════ */
+  .yoy-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 8px}
+  .yoy-c{background:rgba(255,255,255,.028);border:1px solid var(--line);border-radius:11px;
+    padding:9px 12px;min-width:0}
+  .yoy-c .k{font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .yoy-c .v{font-size:20px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;
+    letter-spacing:-.01em;margin-top:2px;line-height:1.2}
+  .yoy-c .v small{font-size:11px;font-weight:600;color:var(--mut);margin-left:3px}
+  .yoy-c .s{font-size:10.5px;color:var(--faint);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .yoy-c.up .v{color:#ef4444}
+  .yoy-c.down .v{color:#34d399}
+  .yoy-months{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px 6px;margin-top:1px}
+  .ym{font-size:10.5px;border:1px solid var(--line);border-radius:6px;padding:2px 7px;
+    color:var(--mut);background:rgba(255,255,255,.018);white-space:nowrap}
+  .ym b{font-weight:700;margin-left:4px;font-variant-numeric:tabular-nums}
+  .ym.up b{color:#ef4444}
+  .ym.down b{color:#34d399}
+  .ym.na{opacity:.45}
+  @media(max-width:760px){
+    .yoy-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .yoy-c .v{font-size:17px}
+  }
 </style>
 </head>
 <body>
@@ -373,7 +396,9 @@ if (typeof echarts === 'undefined') {
     <div class="card wide"><h3 id="t8">近30天日变化 · 非油毛利（含烟草）</h3>
       <div class="sub">元/日 · 最新30天 · 选「全公司」看公司合计，选中站看该站</div><div id="c8" class="chart"></div></div>
     <div class="card wide"><h3 id="t4">全公司月度非油金额与环比（含烟草）</h3>
-      <div class="sub">柱=月度金额(元) · 线=环比(%)</div><div id="c4" class="chart"></div></div>
+      <div class="sub">柱=月度金额(元) · 线=环比(%)</div>
+      <div class="yoy-cards" id="yoyCards"></div>
+      <div id="c4" class="chart"></div></div>
   </div>
 
   <div class="card wide" style="margin-top:14px">
@@ -715,6 +740,7 @@ function renderTrend(){
 }
 // ---------- 图4 月度（公司=公司月度；选中站=该站月度） ----------
 function renderCompany(){
+  renderYoyCards();   // 同比指标卡（区间模式 / 无同期数据时自动隐藏）
   const t = document.getElementById('t4');
   if(RANGE && RCACHE){
     const months = RCACHE.months.labels;
@@ -774,6 +800,62 @@ function renderCompany(){
         lineStyle:{width:2,color:C.accent},itemStyle:{color:C.accent}}
     ]});
 }
+// ---------- 同比指标卡（月度同比图 c4 上方） ----------
+// 口径：只对「已走完的会计月」做累计同比（当前会计月= data.generatedAt 落入的会计月，含当月为进行中）
+//   会计月 = 26日~次月25日；d≥26 归次月。
+//   当前月（进行中）单列小标「进行中」，不并入累计同比（避免半月对整月假象）。
+// 涨跌配色：+ 红 / − 绿（国内习惯）。
+function renderYoyCards(){
+  const box = document.getElementById('yoyCards');
+  if(!box) return;
+  const yoy = (YEAR === '2027') ? DATA.yoy2026 : DATA.yoy2025;
+  if(RANGE || !yoy){ box.style.display = 'none'; box.innerHTML = ''; return; }
+  const prev = (YEAR === '2027') ? '2026' : '2025';
+  const isCo = (SEL === '全公司');
+  const m26 = isCo ? (DATA.company.tob || []) : ((DATA.monthly.tob || {})[SEL] || []);
+  const m25 = isCo ? (yoy.companyTob || []) : ((yoy.monthlyTob || {})[SEL] || []);
+  if(!m26.length || !m25.length){ box.style.display = 'none'; box.innerHTML = ''; return; }
+
+  // 当前会计月（1-based）：按数据生成日落位（d≥26 → 次月）；跨到 13 → 按 12 处理
+  let cur = 12;
+  const p = String(DATA.generatedAt || '').split('-').map(Number);
+  if(p.length === 3 && p[0]) { cur = (p[2] >= 26) ? p[1] + 1 : p[1]; if(cur > 12) cur = 12; }
+  const n = Math.max(0, Math.min(12, cur - 1));   // 已走完的会计月个数
+  if(n <= 0){ box.style.display = 'none'; box.innerHTML = ''; return; }
+
+  const sum = (arr, k) => arr.slice(0, k).reduce((a,b)=>a+(b||0), 0);
+  const s26 = sum(m26, n), s25 = sum(m25, n);
+  const diff = s26 - s25;
+  const rate = s25 ? (diff / s25 * 100) : null;
+  const cls = diff > 0 ? 'up' : (diff < 0 ? 'down' : '');
+  const sgn = v => (v > 0 ? '+' : '') + v;
+  const scope = isCo ? '全公司' : SEL;
+
+  const card = (k, v, u, s, c) =>
+      `<div class="yoy-c${c ? ' ' + c : ''}"><div class="k">${k}</div>`
+    + `<div class="v">${v}<small>${u}</small></div><div class="s">${s}</div></div>`;
+
+  const chips = [...Array(12).keys()].map(i=>{
+    if(i < n){
+      const r = m25[i] ? ((m26[i]||0) / m25[i] - 1) * 100 : null;
+      if(r == null) return `<span class="ym na">${i+1}月 —</span>`;
+      const c2 = r > 0 ? 'up' : (r < 0 ? 'down' : '');
+      return `<span class="ym ${c2}" title="${YEAR} ${(m26[i]/1e4).toFixed(2)}万 ÷ ${prev} ${(m25[i]/1e4).toFixed(2)}万">`
+           + `${i+1}月<b>${sgn(r.toFixed(1))}%</b></span>`;
+    }
+    if(i === n) return `<span class="ym na" title="会计月${i+1}未走完，暂不并入同比">${i+1}月 进行中</span>`;
+    return `<span class="ym na">${i+1}月 —</span>`;
+  }).join('');
+
+  box.innerHTML =
+      card(YEAR + ' 累计（含烟草）', (s26/1e4).toFixed(2), '万', `${scope} · 会计月 1~${n}`, '')
+    + card(prev + ' 同期', (s25/1e4).toFixed(2), '万', `同一区间 ${n} 个会计月`, '')
+    + card('同比增减', sgn((diff/1e4).toFixed(2)), '万', (diff >= 0 ? '高于' : '低于') + '去年同期', cls)
+    + card('同比增幅', rate == null ? '—' : sgn(rate.toFixed(2)), '%', `= (${YEAR}−${prev}) ÷ ${prev}`, cls)
+    + `<div class="yoy-months">${chips}</div>`;
+  box.style.display = '';
+}
+
 // ---------- 图5 构成（公司=全公司5类；选中站=该站5类） ----------
 function renderComp(){
   const t = document.getElementById('t5');
