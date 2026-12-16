@@ -572,6 +572,7 @@ if (typeof echarts === 'undefined') {
   .so-pill i{width:7px;height:7px;border-radius:2px;flex:none}
   .so-pill b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
   .so-pill em{font-style:normal;color:var(--faint);font-size:11px;margin-left:1px}
+  .so-pill .so-cupn{font-style:normal;color:var(--mut);font-size:11px;margin-left:-1px}
   .so-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
   .so-kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 16px}
   .so-kpi .k{font-size:11.5px;color:var(--mut)}
@@ -599,6 +600,7 @@ if (typeof echarts === 'undefined') {
   .so-crow em{font-style:normal;color:var(--faint);font-size:11px;width:46px;text-align:right}
   .so-crow b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;width:88px;text-align:right}
   .so-crow.tot b{color:var(--accent)}
+  .so-crow .so-crowcup{color:var(--faint);font-size:10.5px;margin-left:6px;font-weight:400}
   /* 站卡：一排 5 个 × 3 排（15 站），等行高 + 底部信息对齐 */
   .so-stations{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:1fr;
     gap:12px;margin-top:14px}
@@ -618,6 +620,7 @@ if (typeof echarts === 'undefined') {
   .so-li b{color:var(--txt);font-weight:600;font-variant-numeric:tabular-nums}
   .so-li.tot{padding-top:3px;border-top:1px solid var(--line);margin-top:2px}
   .so-li.tot b{color:var(--accent);font-weight:700}
+  .so-li .so-li-cup{font-style:normal;color:var(--faint);font-size:10px;margin-left:4px;font-weight:400}
   .so-c-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 6px;
     margin-top:auto;padding-top:7px;border-top:1px solid var(--line);
     font-size:11.5px;color:var(--faint)}
@@ -685,6 +688,7 @@ if (typeof echarts === 'undefined') {
   .rf-row:last-child{border-bottom:none}
   .rf-row i{width:9px;height:9px;border-radius:3px;flex:none}
   .rf-row .nm{flex:1;min-width:0;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rf-row .rf-n2{color:var(--faint);font-size:10.5px;font-weight:400;margin-left:5px}
   .rf-row .val{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink);width:132px;text-align:right}
   .rf-row .day{font-variant-numeric:tabular-nums;color:var(--mut);width:122px;text-align:right}
   .rf-row .pct{color:var(--faint);width:56px;text-align:right;font-size:12px}
@@ -895,7 +899,8 @@ function renderKPI(){
   const subt1 = stObj ? (noTask ? '任务待下达 · 累计完成 '+ (comp==null?'—':comp.toFixed(2)) +'万'
                                 : `年任务 ${yearTask}万 · 进度 ${rate.toFixed(2)}%`)
                       : (noTask ? '年度任务待下达' : `全年任务 ${task}万 · 进度 ${(t.tobAmount/task*100).toFixed(2)}%`);
-  const yoyNote = (YEAR==='2027' && DATA.yoy2026) ? ' · 对比2026同期见月度图虚线' : '';
+  const yoyPrevYear = (YEAR === '2027') ? '2026' : '2025';
+  const yoyNote = ((YEAR === '2027' ? DATA.yoy2026 : DATA.yoy2025)) ? (' · 对比' + yoyPrevYear + '同期见月度图虚线') : '';
   const cards = [
     {k: stObj ? '本站累计完成(含烟草)' : '累计完成(含烟草)',
       v: comp==null?'—':comp.toFixed(2), u:'万', s: subt1 + yoyNote},
@@ -1130,18 +1135,19 @@ function renderTrend(){
       itemStyle:{color:isSel?C.hero:PALETTE[i%PALETTE.length], opacity:dim?0.18:1},
       z:isSel?10:1, emphasis:{focus:'series'}};
   });
-  // 2026 同期叠加(虚线) —— 仅 2027 视图且存在同比块时
-  const yoy = DATA.yoy2026;
-  if(yoy && YEAR==='2027'){
+  // 去年同期叠加(虚线) —— 2027 视图叠 2026 同期(yoy2026)；2026 视图叠 2025 同期(yoy2025)
+  const yoyPrev = (YEAR === '2027') ? '2026' : '2025';
+  const yoy = (YEAR === '2027') ? DATA.yoy2026 : DATA.yoy2025;
+  if(yoy){
     if(SEL==='全公司' && yoy.companyTob){
-      t.textContent = '各站分会计月销售趋势（含烟草 · 金色虚线=2026同期公司合计）';
-      series.push({name:'2026同期·公司合计', type:'line', smooth:true, symbol:'none',
+      t.textContent = '各站分会计月销售趋势（含烟草 · 金色虚线=' + yoyPrev + '同期公司合计）';
+      series.push({name:yoyPrev+'同期·公司合计', type:'line', smooth:true, symbol:'none',
         data:yoy.companyTob,
         lineStyle:{width:2.6, color:'#fbbf24', type:'dashed'},
         itemStyle:{color:'#fbbf24'}, z:11, emphasis:{focus:'series'}});
     }else if(SEL!=='全公司' && yoy.monthlyTob && yoy.monthlyTob[SEL]){
-      t.textContent = SEL + ' · 月度销售趋势（含烟草 · 金色虚线=2026同期）';
-      series.push({name:'2026同期·'+SEL, type:'line', smooth:true, symbol:'none',
+      t.textContent = SEL + ' · 月度销售趋势（含烟草 · 金色虚线=' + yoyPrev + '同期）';
+      series.push({name:yoyPrev+'同期·'+SEL, type:'line', smooth:true, symbol:'none',
         data:yoy.monthlyTob[SEL],
         lineStyle:{width:2.6, color:'#fbbf24', type:'dashed'},
         itemStyle:{color:'#fbbf24'}, z:11, emphasis:{focus:'series'}});
@@ -1173,9 +1179,10 @@ function renderCompany(){
   }
   const months = DATA.company.monthLabels;
   if(SEL === '全公司'){
-    const yoy = DATA.yoy2026;
-    const hasYoy = (YEAR==='2027' && yoy && yoy.companyTob);
-    t.textContent = hasYoy ? '全公司月度非油金额与环比（含烟草 · 虚线=2026同期）'
+    const yoyPrev = (YEAR === '2027') ? '2026' : '2025';
+    const yoy = (YEAR === '2027') ? DATA.yoy2026 : DATA.yoy2025;
+    const hasYoy = !!(yoy && yoy.companyTob);
+    t.textContent = hasYoy ? ('全公司月度非油金额与环比（含烟草 · 虚线=' + yoyPrev + '同期）')
                            : '全公司月度非油金额与环比（含烟草）';
     const c = DATA.company;
     const legendData = ['含烟草金额','含烟草环比'];
@@ -1185,8 +1192,8 @@ function renderCompany(){
         lineStyle:{width:2,color:C.accent},itemStyle:{color:C.accent}}
     ];
     if(hasYoy){
-      legendData.push('2026同期');
-      series.push({name:'2026同期',type:'line',smooth:true,symbol:'circle',symbolSize:5,
+      legendData.push(yoyPrev+'同期');
+      series.push({name:yoyPrev+'同期',type:'line',smooth:true,symbol:'circle',symbolSize:5,
         data:yoy.companyTob,
         lineStyle:{width:2.2,color:'#fbbf24',type:'dashed'},itemStyle:{color:'#fbbf24'}});
     }
@@ -1520,13 +1527,18 @@ function renderSalesOverview(){
   const scopeName = stSel ? stSel.name : '';
   const stOff = !!stSel && isOff(stSel.name);
 
+  // 咖啡杯数 / 杯均（前一日）：salesOverview.cof 为按「杯」计（非按单）
+  const cofCups = Number(co.cof) || 0;
+  const cofAvg  = cofCups ? (Number(catAmt[4]) || 0) / cofCups : 0;
+
   // ── 顶部条 ──
-  // 品类部分直接列出「名称 + 金额 + 占比」，不单独放提示文案
+  // 品类部分直接列出「名称 + 金额 + 占比」；咖啡另附杯数
   const catPills = cats.map((n,i)=>{
     const v = Number(catAmt[i])||0;
     const p = total ? (v/total*100).toFixed(1) : '0.0';
+    const cupTag = (i === 4) ? `<em class="so-cupn">${soFmtN(cofCups)} 杯</em>` : '';
     return `<span class="so-pill"><i style="background:${SO_COLORS[i]||'#64748b'}"></i>${n}`
-         + `<b>${soFmtY(v)}</b>元<em>${p}%</em></span>`;
+         + `<b>${soFmtY(v)}</b>元${cupTag}<em>${p}%</em></span>`;
   }).join('');
   document.getElementById('soStrip').innerHTML =
     `<span class="tagname">${so.isYesterday ? '前一日' : '最近有数日'} ${String(so.asOf||'').slice(5)}${isCompany ? '' : ' · ' + scopeName}</span>
@@ -1555,7 +1567,9 @@ function renderSalesOverview(){
   document.getElementById('soCatList').innerHTML =
     cats.map((n,i)=>{
       const v = Number(catAmt[i])||0;
-      return `<div class="so-crow"><i style="background:${SO_COLORS[i]||'#64748b'}"></i><span>${n}</span>`
+      const cupInf = (i === 4)
+        ? `<small class="so-crowcup">${soFmtN(cofCups)} 杯 · 杯均 ${soFmtY(cofAvg)} 元</small>` : '';
+      return `<div class="so-crow"><i style="background:${SO_COLORS[i]||'#64748b'}"></i><span>${n}${cupInf}</span>`
            + `<em>${total ? (v/total*100).toFixed(1) : '0.0'}%</em><b>${soFmtY(v)}</b></div>`;
     }).join('')
     + `<div class="so-crow tot"><i style="background:var(--accent)"></i><span>合计</span><em>100.0%</em><b>${soFmtY(total)}</b></div>`;
@@ -1590,7 +1604,8 @@ function renderSalesOverview(){
     const share = total ? (amt/total*100) : 0;
     const rows = cats.map((n,i)=>{
       const v = Number((s.catAmt||[])[i])||0;
-      return `<div class="so-li"><i style="background:${SO_COLORS[i]||'#64748b'}"></i><span>${n}</span><b>${soFmtY(v)}</b></div>`;
+      const cup = (i === 4) ? `<em class="so-li-cup">${soFmtN(Number(s.cof)||0)}杯</em>` : '';
+      return `<div class="so-li"><i style="background:${SO_COLORS[i]||'#64748b'}"></i><span>${n}${cup}</span><b>${soFmtY(v)}</b></div>`;
     }).join('');
     const warn = s.warn ? '<span class="so-bad" title="单加升数越界，疑似「单数/升数」列错位"> ⚠</span>' : '';
     const alive = (amt > 0 || Number(s.carTot) > 0);
@@ -1756,7 +1771,8 @@ function renderRangeFilter(){
     + R('', SO_COLORS[2], '烟草', tob, '<span class="rf-tog" id="rfTob">展开</span>')
     + R('sub', SO_COLORS[2], '其中：烟草零售', A.amt[2])
     + R('sub', SO_COLORS[3], '其中：烟草批发', A.amt[3])
-    + R('', SO_COLORS[4], '咖啡', A.amt[4]);
+    + R('', SO_COLORS[4], '咖啡', A.amt[4],
+        `<span class="rf-n2">${soFmtN(A.cnt[4]||0)} 杯 · 日均 ${(A.daysData ? (A.cnt[4]||0)/A.daysData : 0).toFixed(1)} 杯 · 杯均 ${rfY((A.cnt[4]||0) ? A.amt[4]/A.cnt[4] : 0)} 元</span>`);
 
   const tg = document.getElementById('rfTob');
   if(tg) tg.addEventListener('click', ()=>{
@@ -2115,6 +2131,10 @@ async function loadYear(y){
     y = detectYear(DATA);
     YEAR_CACHE[y] = DATA;
   }
+  if(y === '2026' && !DATA.yoy2025){
+    const y25 = await ensureYoy2025();
+    if(y25) DATA.yoy2025 = y25;
+  }
   CAT_DETAIL = (DATA.composition && DATA.composition.cats) || [];
   SEL = '全公司';
   YEAR = y;
@@ -2133,6 +2153,17 @@ async function switchYear(y){
   }
 }
 
+// 2025 同期（2026 视图的「去年同比」虚线数据源）：静态文件 data_2025.json，仅 2026 视图加载
+let YOY2025 = null;
+async function ensureYoy2025(){
+  if(YOY2025) return YOY2025;
+  try{
+    const r = await fetch('data_2025.json', {cache:'no-store'});
+    if(r.ok) YOY2025 = await r.json();
+  }catch(e){}
+  return YOY2025;
+}
+
 function boot(){
   // 首屏固定读 data.json(="当前会计年"数据, AirScript 推送目标), 再按数据自带年份落视图:
   // 12-26 切换前 data.json=2026数据 → 自动高亮「2026」; 切换后 AirScript-2027 推送
@@ -2140,8 +2171,9 @@ function boot(){
   const u = document.getElementById('upd');
   fetch('data.json', {cache:'no-store'})
     .then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
-    .then(d=>{
+    .then(async d=>{
       const y = (d && d.year==='2027') ? '2027' : '2026';
+      if(y === '2026'){ const y25 = await ensureYoy2025(); if(y25) d.yoy2025 = y25; }
       YEAR_CACHE[y] = d;
       DATA = d; CAT_DETAIL = (d.composition && d.composition.cats) || [];
       SEL = '全公司'; YEAR = y;
