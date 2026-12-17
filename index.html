@@ -856,6 +856,16 @@ function renderYoyCards(){
   box.style.display = '';
 }
 
+// 会计年已过天数（含首尾）：起点按视图年度（2026 视图=2025-12-26，2027 视图=2026-12-26），终点 = data.generatedAt
+// 用途：c5 咖啡 tooltip「全年日均杯数」的分母（与 2026-12-16 对齐口径：356 天 → 35202÷356=98.88 杯/天）
+function acctDaysElapsed(){
+  const end = String(DATA.generatedAt || '').slice(0, 10);
+  const start = (YEAR === '2027') ? '2026-12-26' : '2025-12-26';
+  const d1 = Date.parse(start + 'T00:00:00'), d2 = Date.parse(end + 'T00:00:00');
+  if(isNaN(d1) || isNaN(d2)) return 0;
+  return Math.max(1, Math.round((d2 - d1) / 86400000) + 1);
+}
+
 // ---------- 图5 构成（公司=全公司5类；选中站=该站5类） ----------
 function renderComp(){
   const t = document.getElementById('t5');
@@ -887,9 +897,40 @@ function renderComp(){
     const pct  = amt ? (amt/total*100) : 0;
     return {name:n, value:amt, profit:prof, rate:rate, pct:pct};
   });
+
+  // ── 咖啡杯数（c5 tooltip 专用；只对咖啡项追加）──
+  //   年度视图：counts.totals.cof（全公司）/ counts.stations[].cof（单站）；日均分母 = 会计年已过天数
+  //   区间视图（时间筛选生效）：RCACHE 聚合的 c[4]；日均分母 = 区间有数据天数（与时间筛选口径一致）
+  const cofIsRange = !!RT;
+  const cofSpanWord = cofIsRange ? '区间' : '全年';
+  let cofCups = 0, cofDays = 0, cofAmtYuan = 0;
+  if(cofIsRange){
+    const stR = RCACHE.bySt[SEL];
+    cofCups = Number(((SEL === '全公司' ? RCACHE.co.c : (stR && stR.c) || []) || [])[4] || 0);
+    cofAmtYuan = Number((SEL === '全公司' ? RCACHE.co.a : (stR && stR.a) || [])[4] || 0);
+    const dayArr = (SEL === '全公司') ? ((RCACHE.dailyCo && RCACHE.dailyCo.amt) || [])
+                                      : ((RCACHE.dailyBySt[SEL] && RCACHE.dailyBySt[SEL].amt) || []);
+    cofDays = dayArr.filter(v => v > 0).length;
+  }else{
+    if(SEL === '全公司'){
+      cofCups = Number((DATA.counts && DATA.counts.totals && DATA.counts.totals.cof) || 0);
+    }else{
+      const cs = (DATA.counts && DATA.counts.stations || []).find(x => x.name === SEL);
+      cofCups = Number((cs && cs.cof) || 0);
+    }
+    cofAmtYuan = (Number(vals[4]) || 0) * 1e4;
+    cofDays = acctDaysElapsed();
+  }
+  const cofAvg = cofCups ? cofAmtYuan / cofCups : null;
+  const cofPerDay = cofDays ? cofCups / cofDays : null;
+  const cofTip = '<br>杯数：' + cofCups.toLocaleString('zh-CN') + ' 杯'
+     + '<br>' + cofSpanWord + '日均：' + (cofPerDay == null ? '—' : cofPerDay.toFixed(2)) + ' 杯/天'
+     + '<br>杯均：' + (cofAvg == null ? '—' : cofAvg.toFixed(2)) + ' 元/杯';
+
   mk('c5',{tooltip:{...tipItem, formatter:p=>{
       const d=p.data;
-      return d.name+'<br>金额：'+fmt2(d.value)+' 万<br>占'+spanWord+'：'+Number(d.pct).toFixed(1)+'%<br>毛利：'+fmt2(d.profit)+' 万<br>毛利率：'+Number(d.rate).toFixed(2)+'%';
+      return d.name+'<br>金额：'+fmt2(d.value)+' 万<br>占'+spanWord+'：'+Number(d.pct).toFixed(1)+'%<br>毛利：'+fmt2(d.profit)+' 万<br>毛利率：'+Number(d.rate).toFixed(2)+'%'
+           + (p.dataIndex === 4 ? cofTip : '');
     }},
     legend:{orient:'vertical',left:'left',textStyle:{color:'#dbe3f0',fontSize:12,fontWeight:600}},
     color:MODAL_PALETTE,
